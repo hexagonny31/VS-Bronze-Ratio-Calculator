@@ -42,11 +42,10 @@ struct Alloy
     // a vector of percentages, metal names and ore bits.
     // the last element is the dependent variable.
     std::vector<Component> component = std::vector<Component>(3);
-
-    void printAlloy();
 };
 
 //  this is where the calculation goes.
-std::optional<Alloy> getComposition(const AlloyDefinition &def);
+int calculateMaxIngots(int p1, int p2);
+Alloy computeAlloy(const AlloyDefinition &def, int p1, int p2, int ingots);
 
 #endif
