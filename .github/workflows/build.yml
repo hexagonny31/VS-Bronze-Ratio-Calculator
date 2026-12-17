@@ -27,7 +27,7 @@ jobs:
             qt_arch: win64_msvc2022_64
             cmake_generator: Visual Studio 17 2022
             cmake_extra: "-A x64"
-            artifact_path: build/Release/vsmetal.exe
+            artifact_path: package
 
           - os: macos-latest
             qt_arch: clang_64
@@ -63,10 +63,19 @@ jobs:
           -G "${{ matrix.cmake_generator }}"
           ${{ matrix.cmake_extra }}
           -DCMAKE_BUILD_TYPE=Release
-          -DCMAKE_PREFIX_PATH="${{ env.Qt6_DIR }}"
+          -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
 
       - name: Build
         run: cmake --build build --config Release --parallel
+
+      - name: Package Windows app
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir package
+          cp build/Release/vsmetal.exe package/
+          cp FULL/alloy_table.json package/
+          windeployqt --release --compiler-runtime package/vsmetal.exe
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
