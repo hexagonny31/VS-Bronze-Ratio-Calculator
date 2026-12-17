@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>540</width>
+    <width>529</width>
     <height>430</height>
    </rect>
   </property>
@@ -18,7 +18,7 @@
     <rect>
      <x>10</x>
      <y>0</y>
-     <width>521</width>
+     <width>511</width>
      <height>41</height>
     </rect>
    </property>
@@ -47,6 +47,13 @@
       </property>
      </widget>
     </item>
+    <item>
+     <widget class="QCheckBox" name="onTop">
+      <property name="text">
+       <string>Always on top</string>
+      </property>
+     </widget>
+    </item>
    </layout>
   </widget>
   <widget class="QGroupBox" name="groupBox">
@@ -54,7 +61,7 @@
     <rect>
      <x>10</x>
      <y>230</y>
-     <width>521</width>
+     <width>511</width>
      <height>191</height>
     </rect>
    </property>
@@ -66,17 +73,17 @@
      <rect>
       <x>10</x>
       <y>20</y>
-      <width>151</width>
-      <height>151</height>
+      <width>161</width>
+      <height>161</height>
      </rect>
     </property>
    </widget>
    <widget class="QWidget" name="verticalLayoutWidget">
     <property name="geometry">
      <rect>
-      <x>170</x>
+      <x>180</x>
       <y>20</y>
-      <width>341</width>
+      <width>321</width>
       <height>161</height>
      </rect>
     </property>
@@ -155,7 +162,7 @@
     <rect>
      <x>10</x>
      <y>40</y>
-     <width>521</width>
+     <width>511</width>
      <height>181</height>
     </rect>
    </property>
@@ -167,7 +174,7 @@
      <rect>
       <x>10</x>
       <y>20</y>
-      <width>501</width>
+      <width>491</width>
       <height>151</height>
      </rect>
     </property>
