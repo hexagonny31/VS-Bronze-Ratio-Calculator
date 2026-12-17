@@ -35,9 +35,8 @@ CalculatorWidget::CalculatorWidget(std::vector<AlloyDefinition> table, QWidget *
     setWindowFlag(Qt::WindowMaximizeButtonHint, false);
     setFixedSize(size());
 
-    auto *onTop = new QCheckBox("Always on top", this);
-    ui->horizontalLayout->addWidget(onTop);
-    connect(onTop, &QCheckBox::toggled, this, [this](bool checked) {
+    ui->onTop->setText("Always on top");
+    connect(ui->onTop, &QCheckBox::toggled, this, [this](bool checked) {
         setWindowFlag(Qt::WindowStaysOnTopHint, checked);
         show();
     });
