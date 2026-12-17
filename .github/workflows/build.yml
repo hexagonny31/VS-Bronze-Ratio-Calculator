@@ -23,7 +23,7 @@ jobs:
             cmake_extra: ""
             artifact_path: build/vsmetal
 
-          - os: windows-latest
+          - os: windows-2022
             qt_arch: win64_msvc2022_64
             cmake_generator: Visual Studio 17 2022
             cmake_extra: "-A x64"
