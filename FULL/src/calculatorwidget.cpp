@@ -30,6 +30,8 @@ CalculatorWidget::CalculatorWidget(std::vector<AlloyDefinition> table, QWidget *
 {
     ui->setupUi(this);
 
+    setWindowIcon(QIcon(":/assets/app.jpg"));
+
     setWindowFlag(Qt::WindowMaximizeButtonHint, false);
     setFixedSize(size());
 

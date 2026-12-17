@@ -1,0 +1,76 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            qt_arch: linux_gcc_64
+            cmake_generator: Ninja
+            cmake_extra: ""
+            artifact_path: build/vsmetal
+
+          - os: windows-latest
+            qt_arch: win64_msvc2022_64
+            cmake_generator: Visual Studio 17 2022
+            cmake_extra: "-A x64"
+            artifact_path: build/Release/vsmetal.exe
+
+          - os: macos-latest
+            qt_arch: clang_64
+            cmake_generator: Ninja
+            cmake_extra: ""
+            artifact_path: build/vsmetal
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Ninja
+        if: runner.os != 'Windows'
+        uses: seanmiddleditch/gha-setup-ninja@v6
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libxcb-cursor0 libxkbcommon-x11-0
+
+      - name: Install Qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.3"
+          arch: ${{ matrix.qt_arch }}
+          cache: true
+
+      - name: Configure
+        shell: bash
+        run: >
+          cmake -S FULL -B build
+          -G "${{ matrix.cmake_generator }}"
+          ${{ matrix.cmake_extra }}
+          -DCMAKE_BUILD_TYPE=Release
+          -DCMAKE_PREFIX_PATH="${{ env.Qt6_DIR }}"
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vsmetal-${{ runner.os }}
+          path: ${{ matrix.artifact_path }}
+          if-no-files-found: error
