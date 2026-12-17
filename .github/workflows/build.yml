@@ -33,7 +33,7 @@ jobs:
             qt_arch: clang_64
             cmake_generator: Ninja
             cmake_extra: ""
-            artifact_path: build/vsmetal
+            artifact_path: build/vsmetal.app
 
     steps:
       - name: Check out repository
@@ -77,7 +77,42 @@ jobs:
           cp FULL/alloy_table.json package/
           windeployqt --release --compiler-runtime package/vsmetal.exe
 
+      - name: Package macOS app bundle
+        if: runner.os == 'macOS'
+        run: |
+          "$QT_ROOT_DIR/bin/macdeployqt" build/vsmetal.app
+          cp FULL/alloy_table.json build/vsmetal.app/Contents/Resources/alloy_table.json
+
+      - name: Package Linux bundle
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p dist/vsmetal/lib dist/vsmetal/plugins
+          cp build/vsmetal dist/vsmetal/vsmetal
+          cp FULL/alloy_table.json dist/vsmetal/alloy_table.json
+          cp -L "$QT_ROOT_DIR"/lib/libQt6*.so* dist/vsmetal/lib/
+          cp -L "$QT_ROOT_DIR"/lib/libicu*.so* dist/vsmetal/lib/
+          cp -a "$QT_ROOT_DIR"/plugins/xcbglintegrations dist/vsmetal/plugins/
+          cp -a "$QT_ROOT_DIR"/plugins/platforms dist/vsmetal/plugins/
+          cp -a "$QT_ROOT_DIR"/plugins/imageformats dist/vsmetal/plugins/
+          printf '[Paths]\nPrefix=.\nPlugins=plugins\n' > dist/vsmetal/qt.conf
+          printf '%s\n' '#!/usr/bin/env sh' \
+            'SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)' \
+            'export LD_LIBRARY_PATH="$SCRIPT_DIR/lib:${LD_LIBRARY_PATH:-}"' \
+            'export QT_PLUGIN_PATH="$SCRIPT_DIR/plugins"' \
+            'exec "$SCRIPT_DIR/vsmetal"' > dist/vsmetal/run-vsmetal.sh
+          chmod +x dist/vsmetal/run-vsmetal.sh dist/vsmetal/vsmetal
+          tar -C dist -czf build/vsmetal-linux.tar.gz vsmetal
+
+      - name: Upload Linux bundle
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: vsmetal-Linux
+          path: build/vsmetal-linux.tar.gz
+          if-no-files-found: error
+
       - name: Upload artifact
+        if: runner.os != 'Linux'
         uses: actions/upload-artifact@v4
         with:
           name: vsmetal-${{ runner.os }}

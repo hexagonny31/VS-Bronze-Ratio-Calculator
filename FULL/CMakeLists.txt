@@ -30,3 +30,21 @@ qt_add_resources(vsmetal "icons" PREFIX "/" BASE src/assets FILES ${ICONS})
 
 target_include_directories(vsmetal PRIVATE include)
 target_link_libraries(vsmetal PRIVATE Qt6::Widgets)
+
+add_custom_command(TARGET vsmetal POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/alloy_table.json"
+        "$<TARGET_FILE_DIR:vsmetal>/alloy_table.json"
+)
+
+if(APPLE)
+    set_target_properties(vsmetal PROPERTIES MACOSX_BUNDLE TRUE)
+
+    add_custom_command(TARGET vsmetal POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory
+            "$<TARGET_FILE_DIR:vsmetal>/../Resources"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/alloy_table.json"
+            "$<TARGET_FILE_DIR:vsmetal>/../Resources/alloy_table.json"
+    )
+endif()
