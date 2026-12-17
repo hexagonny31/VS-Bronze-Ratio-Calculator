@@ -30,8 +30,7 @@ CalculatorWidget::CalculatorWidget(std::vector<AlloyDefinition> table, QWidget *
 {
     ui->setupUi(this);
 
-    setWindowIcon(QIcon(":/assets/app.jpg"));
-
+    setWindowIcon(QIcon(":/app.ico"));
     setWindowFlag(Qt::WindowMaximizeButtonHint, false);
     setFixedSize(size());
 
@@ -39,7 +38,7 @@ CalculatorWidget::CalculatorWidget(std::vector<AlloyDefinition> table, QWidget *
     ui->horizontalLayout->addWidget(onTop);
     connect(onTop, &QCheckBox::toggled, this, [this](bool checked) {
         setWindowFlag(Qt::WindowStaysOnTopHint, checked);
-        show();   // changing window flags hides the window, so show it again
+        show();
     });
 
     QStringList words;

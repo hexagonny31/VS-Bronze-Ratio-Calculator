@@ -22,6 +22,18 @@ add_executable(vsmetal
     src/calculatorwidget.ui
 )
 
+if(WIN32)
+    target_sources(vsmetal PRIVATE src/app.rc)
+endif()
+if(APPLE)
+    set(MAC_ICON ${CMAKE_CURRENT_SOURCE_DIR}/src/assets/app.icns)
+    target_sources(vsmetal PRIVATE ${MAC_ICON})
+    set_source_files_properties(${MAC_ICON} PROPERTIES
+        MACOSX_PACKAGE_LOCATION Resources)
+    set_target_properties(vsmetal PROPERTIES
+        MACOSX_BUNDLE_ICON_FILE app.icns)
+endif()
+
 file(GLOB ICONS CONFIGURE_DEPENDS RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}
     src/assets/app.ico
     src/assets/ingots/*.png
