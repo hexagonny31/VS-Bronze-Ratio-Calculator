@@ -16,8 +16,6 @@ add_executable(vsmetal
     src/main.cpp
     src/calculations.cpp
     src/alloy_table.cpp
-    src/utils/hutils_system.cpp
-    src/utils/hutils_table.cpp
     src/utils/hutils_text.cpp
     src/calculatorwidget.h
     src/calculatorwidget.cpp

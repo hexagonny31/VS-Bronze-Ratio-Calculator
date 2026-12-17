@@ -1,6 +1,5 @@
 #include "calculatorwidget.h"
 #include "calculations.h"
-#include "hutils.h"
 
 #include <iostream>
 #include <unordered_map>

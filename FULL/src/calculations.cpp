@@ -1,8 +1,6 @@
 #include "calculations.h"
-#include "hutils.h"
 
 #include <iostream>
-#include <cmath>
 #include <numeric>
 
 int calculateMaxIngots(int p1, int p2) {
