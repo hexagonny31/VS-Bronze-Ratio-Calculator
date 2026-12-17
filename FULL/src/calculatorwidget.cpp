@@ -30,6 +30,7 @@ CalculatorWidget::CalculatorWidget(std::vector<AlloyDefinition> table, QWidget *
 {
     ui->setupUi(this);
 
+    setWindowTitle("Vintage Story Alloy Calculator");
     setWindowIcon(QIcon(":/app.ico"));
     setWindowFlag(Qt::WindowMaximizeButtonHint, false);
     setFixedSize(size());
