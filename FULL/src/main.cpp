@@ -1,8 +1,6 @@
 #include "calculatorwidget.h"
 #include "calculations.h"
 
-#include <iostream>
-#include <unordered_map>
 #include <optional>
 #include <vector>
 
