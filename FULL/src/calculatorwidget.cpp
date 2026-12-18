@@ -9,7 +9,7 @@
 
 // removes the console color codes
 static QString clean(const std::string &text) {
-    return QString::fromStdString(hUtils::text.stripAnsi(text));
+    return QString::fromStdString(text);
 }
 
 static void showIcon(QGraphicsView *view, const QString &name) {
@@ -74,10 +74,10 @@ void CalculatorWidget::selectAlloy(const QString &text)
 
         current = -1;   // pause recalculating while the sliders change
         const auto &c = alloys[i].component;
-        ui->label_13->setText(clean(alloys[i].name));
-        ui->label_9->setText(clean(c[0].metal));
-        ui->label_7->setText(clean(c[1].metal));
-        ui->label_11->setText(clean(c[2].metal));
+        ui->label_13->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(alloys[i].color).arg(alloys[i].name));
+        ui->label_9->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(c[0].color).arg(clean(c[0].metal)));
+        ui->label_7->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(c[1].color).arg(clean(c[1].metal)));
+        ui->label_11->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(c[2].color).arg(clean(c[2].metal)));
         // two-metal alloys have an empty middle entry
         const bool hasSecond = !clean(c[1].metal).isEmpty();
         ui->metal_bits_icon_2->setVisible(hasSecond);
