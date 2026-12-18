@@ -22,6 +22,8 @@ add_executable(vsmetal
     src/calculatorwidget.ui
 )
 
+set_target_properties(vsmetal PROPERTIES WIN32_EXECUTABLE TRUE)
+
 if(WIN32)
     target_sources(vsmetal PRIVATE src/app.rc)
 endif()
