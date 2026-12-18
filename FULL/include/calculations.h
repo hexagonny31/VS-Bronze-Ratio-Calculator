@@ -14,6 +14,7 @@ constexpr int unitsPerIngot = 100;
 struct Component
 {
     std::string metal;
+    std::string color = "black";
     int min     = 0;
     int max     = 0;
     int percent = 0;
@@ -24,8 +25,9 @@ struct Component
 //  the given values that create the alloy.
 struct AlloyDefinition
 {
-    std::string name;                  // name of the alloy.
-    std::vector<std::string> aliases;  // aliases for the alloy.
+    std::string name;   // name of the alloy.
+    std::string color;  // color for the label.
+    std::vector<std::string> aliases = std::vector<std::string>();  // aliases for the alloy.
     std::vector<Component> component = std::vector<Component>(3);
 };
 

@@ -18,15 +18,17 @@ std::optional<std::vector<AlloyDefinition>> parseAlloyTable(const std::string &f
 
     for (auto& entry : j) {
         AlloyDefinition def;
-        def.name = colorLabel(entry["name"], entry.value("color", 0));
-        def.aliases = entry["aliases"].get<std::vector<std::string>>();
+        def.name = entry["name"].get<std::string>();
+        if(entry.contains("color"))   def.color = entry["color"].get<std::string>();
+        if(entry.contains("aliases")) def.aliases = entry["aliases"].get<std::vector<std::string>>();
 
         auto comps = entry["components"];
         for(size_t i = 0; i < comps.size() && i < 3; i++) {
             Component c;
-            c.metal = colorLabel(comps[i].value("metal", ""), comps[i].value("color", 0));
-            c.min   = comps[i].value("percent_min", 0);
-            c.max   = comps[i].value("percent_max", 0);
+            c.metal = comps[i].value("metal", "");
+            c.color = comps[i].value("color", "black");
+            c.min = comps[i].value("percent_min", 0);
+            c.max = comps[i].value("percent_max", 0);
             def.component[i] = c;
         }
         result.push_back(def);
