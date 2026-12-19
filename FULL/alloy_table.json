@@ -39,7 +39,7 @@
     },
     {
         "name": "Molybdochalkos",
-        "color": "#F2F2F2",
+        "color": "#B8BDC2",
         "aliases": [ "Leaded Copper" ],
         "components": [
             { "metal": "Lead", "color": "#B8BDC2", "percent_min": 88, "percent_max": 92 },
@@ -84,6 +84,62 @@
             { "metal": "Silver", "color": "#C0C0C0", "percent_min": 40, "percent_max": 60 },
             { "metal": "" },
             { "metal": "Gold", "color": "#D4AF37" }
+        ]
+    },
+    {
+        "name": "Copper",
+        "color": "#DB9353",
+        "components": [
+            { "metal": "Copper", "color": "#DB9353" }
+        ]
+    },
+	{
+        "name": "Lead",
+        "color": "#B8BDC2",
+        "components": [
+            { "metal": "Lead", "color": "#B8BDC2" }
+        ]
+    },
+	{
+        "name": "Gold",
+        "color": "#D4AF37",
+        "components": [
+            { "metal": "Gold", "color": "#D4AF37" }
+        ]
+    },
+	{
+        "name": "Silver",
+        "color": "#C0C0C0",
+        "components": [
+            { "metal": "Silver", "color": "#C0C0C0" }
+        ]
+    },
+	{
+        "name": "Tin",
+        "color": "#1A1719",
+        "components": [
+            { "metal": "Tin", "color": "#1A1719" }
+        ]
+    },
+	{
+        "name": "Bismuth",
+        "color": "#909090",
+        "components": [
+            { "metal": "Bismuth", "color": "#909090" }
+        ]
+    },
+	{
+        "name": "Zinc",
+        "color": "#92898A",
+        "components": [
+            { "metal": "Zinc", "color": "#92898A" }
+        ]
+    },
+	{
+        "name": "Nickel",
+        "color": "#727472",
+        "components": [
+            { "metal": "Nickel", "color": "#727472" }
         ]
     }
 ]

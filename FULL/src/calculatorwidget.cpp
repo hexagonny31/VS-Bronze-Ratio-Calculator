@@ -12,6 +12,11 @@ static QString clean(const std::string &text) {
     return QString::fromStdString(text);
 }
 
+static QString colored(const std::string &color, const std::string &text) {
+    return QString("<span style='color: %1; font-weight: bold;'>%2</span>")
+        .arg(QString::fromStdString(color), QString::fromStdString(text));
+}
+
 static void showIcon(QGraphicsView *view, const QString &name) {
     const QString file = ":/" + name.toLower().replace(' ', '_') + ".png";
     if (!view->scene()) view->setScene(new QGraphicsScene(view));
@@ -76,10 +81,10 @@ void CalculatorWidget::selectAlloy(const QString &text)
         const auto &c = alloys[i].component;
         const int third_min = 100 - c[0].max - c[1].max;
         const int third_max = 100 - c[0].min - c[1].min;
-        ui->label_13->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(alloys[i].color).arg(alloys[i].name));
-        ui->label_9->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(c[0].color).arg(clean(c[0].metal)));
-        ui->label_7->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(c[1].color).arg(clean(c[1].metal)));
-        ui->label_11->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(c[2].color).arg(clean(c[2].metal)));
+        ui->label_13->setText(colored(alloys[i].color, alloys[i].name));
+        ui->label_9->setText(colored(c[0].color, c[0].metal));
+        ui->label_7->setText(colored(c[1].color, c[1].metal));
+        ui->label_11->setText(colored(c[2].color, c[2].metal));
         const bool hasSecond = !clean(c[1].metal).isEmpty();
         const bool hasThird = !clean(c[2].metal).isEmpty();
         ui->metal_bits_icon_2->setVisible(hasSecond);
