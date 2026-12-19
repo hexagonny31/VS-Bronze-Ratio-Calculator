@@ -74,21 +74,37 @@ void CalculatorWidget::selectAlloy(const QString &text)
 
         current = -1;   // pause recalculating while the sliders change
         const auto &c = alloys[i].component;
+        const int third_min = 100 - c[0].max - c[1].max;
+        const int third_max = 100 - c[0].min - c[1].min;
         ui->label_13->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(alloys[i].color).arg(alloys[i].name));
         ui->label_9->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(c[0].color).arg(clean(c[0].metal)));
         ui->label_7->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(c[1].color).arg(clean(c[1].metal)));
         ui->label_11->setText(QString("<span style='color: %1; font-weight: bold;'>%2</span>").arg(c[2].color).arg(clean(c[2].metal)));
-        // two-metal alloys have an empty middle entry
         const bool hasSecond = !clean(c[1].metal).isEmpty();
+        const bool hasThird = !clean(c[2].metal).isEmpty();
         ui->metal_bits_icon_2->setVisible(hasSecond);
         ui->label_7->setVisible(hasSecond);
         ui->horizontalSlider->setVisible(hasSecond);
         ui->label_8->setVisible(hasSecond);
+        ui->metal_bits_icon_3->setVisible(hasThird);
+        ui->label_11->setVisible(hasThird);
+        ui->horizontalSlider_3->setVisible(hasThird);
+        ui->label_12->setVisible(hasThird);
+        ui->label_9->setVisible(hasThird);
 
-        ui->horizontalSlider_2->setRange(c[0].min, c[0].max);
+        if(hasThird) {
+            ui->horizontalSlider_2->setRange(c[0].min, c[0].max);
+            ui->horizontalSlider_2->setValue(c[0].min);
+        }
+        else {
+            ui->horizontalSlider_2->setRange(0, 100);
+            ui->horizontalSlider_2->setValue(100);
+            ui->horizontalSlider_2->setEnabled(false);
+        }
         ui->horizontalSlider->setRange(c[1].min, c[1].max);
-        ui->horizontalSlider_2->setValue(c[0].min);
         ui->horizontalSlider->setValue(c[1].min);
+        ui->horizontalSlider_3->setRange(third_min, third_max);
+
         current = i;
         showIcon(ui->metal_bits_icon_1, "bits/" + clean(c[0].metal));
         showIcon(ui->metal_bits_icon_2, "bits/" + clean(c[1].metal));
@@ -101,8 +117,9 @@ void CalculatorWidget::selectAlloy(const QString &text)
 
 void CalculatorWidget::recalculate()
 {
-    if (current < 0) return;
+    if(current < 0) return;
     const auto &def = alloys[current];
+    const bool single = clean(def.component[2].metal).isEmpty();
     const int p1 = ui->horizontalSlider_2->value();
     const int p2 = ui->horizontalSlider->value();
     const int p3 = 100 - p1 - p2;
@@ -116,7 +133,7 @@ void CalculatorWidget::recalculate()
     ui->label_5->setText("-");
 
     const int maxIngots = calculateMaxIngots(p1, p2);
-    if (p3 < 1 || maxIngots < 1) {
+    if((!single && p3 < 1) || maxIngots < 1) {
         ui->listWidget->addItem("Invalid mix: nothing is left for the 3rd metal.");
         return;
     }
@@ -128,6 +145,9 @@ void CalculatorWidget::recalculate()
     ui->label_3->setText(QString::number(result.reqUnits));
     ui->label_5->setText(QString::number(result.reqBits));
 
+    QFont font = ui->listWidget->font();
+    font.setPointSize(8);
+    ui->listWidget->setFont(font);
     for (const auto &c : result.component) {
         if (c.percent <= 0) continue;
         QString line = QString("%1 (%2%): %3 ore bits")
