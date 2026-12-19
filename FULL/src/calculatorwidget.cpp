@@ -93,6 +93,7 @@ void CalculatorWidget::selectAlloy(const QString &text)
         ui->label_9->setVisible(hasThird);
 
         if(hasThird) {
+            ui->horizontalSlider_2->setEnabled(true);
             ui->horizontalSlider_2->setRange(c[0].min, c[0].max);
             ui->horizontalSlider_2->setValue(c[0].min);
         }
